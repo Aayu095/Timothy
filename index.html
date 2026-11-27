@@ -110,8 +110,10 @@ nav a:hover{color:var(--brass-deep)}
 .addform{background:var(--green);color:#EFE9DA;border-radius:16px;padding:32px;margin-top:30px;box-shadow:var(--shadow-lg);position:relative;z-index:1}
 .addform h3{font-size:26px;color:#fff;margin-bottom:6px}
 .addform p{font-size:14.5px;color:#CBD5C6;margin-bottom:20px;max-width:560px}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.fgrid label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#D8C98F;display:block;margin-bottom:6px}
+.fgrid{display:grid;grid-template-columns:1.05fr 1fr 1fr 1.5fr;gap:16px;align-items:end}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.fgrid{grid-template-columns:1fr}}
+.fgrid label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#D8C98F;display:block;margin-bottom:6px;white-space:nowrap}
 .fgrid input,.fgrid select{width:100%;padding:12px 14px;border-radius:9px;border:1px solid #57705E;background:#24382B;color:#F7F2E9;font-family:'Public Sans';font-size:15px}
 .fgrid input::placeholder{color:#8FA393}
 .addform .btn{margin-top:22px}
