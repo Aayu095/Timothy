@@ -177,6 +177,12 @@ nav a:hover{color:var(--brass-deep)}
 .letter .foot{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:center}
 .letter .note{font-size:12.5px;color:var(--muted)}
 .nonote{color:var(--clay);font-weight:600}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none!important}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(120,110,90,.35);border-top-color:currentColor;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-status{display:block;font-size:12.5px;color:var(--clay);font-weight:600;margin-top:8px}
+.ai-label{font-size:12.5px;color:var(--brass-deep);font-weight:600;letter-spacing:.02em;margin-top:12px}
+.ai-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:#EFE6CE;border:1px solid var(--brass);color:var(--brass-deep);padding:5px 11px;border-radius:999px}
 
 /* ---------- relay board ---------- */
 .board{background:var(--ink);border-radius:20px;padding:40px 42px;color:#EFE9DA;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;z-index:1}
@@ -211,6 +217,89 @@ footer .big span{color:var(--brass)}
 footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
 .skyline{position:absolute;right:0;bottom:0;opacity:.5;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- polish pass: focus, rhythm, stagger, hero panel, micro-motion ---------- */
+section{padding:96px 0 84px}
+.hero{padding-bottom:56px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+.btn:active{transform:translateY(1px) scale(.99)}
+nav a{display:inline-block;padding:10px 2px}
+.fgrid input:focus,.fgrid select:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(193,154,61,.4)}
+.letter textarea:focus{box-shadow:0 0 0 3px rgba(193,154,61,.3);border-radius:6px}
+.steps label{min-height:40px}
+html{scrollbar-color:#C9B586 var(--parchment-2)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--parchment-2)}
+::-webkit-scrollbar-thumb{background:#C9B586;border-radius:99px;border:3px solid var(--parchment-2)}
+::-webkit-scrollbar-thumb:hover{background:var(--brass)}
+.letter{box-shadow:0 30px 60px rgba(28,25,23,.18),0 4px 10px rgba(28,25,23,.08),inset 0 0 0 1px #fff}
+.seal{border:1px solid rgba(154,122,40,.65);text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 6px 14px rgba(154,122,40,.45),inset 0 0 0 3px rgba(255,255,255,.25),inset 0 -4px 8px rgba(154,122,40,.5)}
+.sec-head .label::before{transform:scaleX(0);transform-origin:left center;transition:transform .9s cubic-bezier(.2,.7,.2,1) .2s}
+.sec-head.in .label::before{transform:scaleX(1)}
+.noanim .sec-head .label::before{transform:scaleX(1)}
+[data-stagger]>*{opacity:0}
+[data-stagger].in>*{opacity:1;animation:stagIn .55s cubic-bezier(.2,.7,.2,1) backwards}
+[data-stagger].in>*:nth-child(2){animation-delay:.07s}
+[data-stagger].in>*:nth-child(3){animation-delay:.14s}
+[data-stagger].in>*:nth-child(4){animation-delay:.21s}
+[data-stagger].in>*:nth-child(5){animation-delay:.28s}
+[data-stagger].in>*:nth-child(6){animation-delay:.35s}
+[data-stagger].settled>*{animation:none;opacity:1}
+.noanim [data-stagger]>*{opacity:1}
+@keyframes stagIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero-art .frame{position:relative;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path 1.15s cubic-bezier(.2,.7,.2,1) .15s}
+.hero-art.in .frame{clip-path:inset(0 0 0 0)}
+.hero-art .frame::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--brass);opacity:0;transition:left 1.15s cubic-bezier(.2,.7,.2,1) .15s,opacity .25s ease}
+.hero-art.in .frame::after{left:calc(100% - 3px);opacity:1}
+.noanim .hero-art .frame{clip-path:none}
+.noanim .hero-art .frame::after{display:none}
+.hero-side{display:flex;flex-direction:column;gap:22px;min-width:0}
+.relay-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:22px 24px;position:relative;opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) .35s forwards}
+.relay-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:99px;background:var(--brass)}
+.rc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.rc-live{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green)}
+.rc-live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brass);margin-right:7px;animation:livePulse 2.2s ease-in-out infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 0 0 rgba(193,154,61,.5)}50%{box-shadow:0 0 0 6px rgba(193,154,61,0)}}
+.rc-church{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.rc-person{display:flex;align-items:center;gap:14px}
+.rc-person .mono{width:50px;height:50px;font-size:18px}
+.rc-name{font-family:'Fraunces',serif;font-size:21px;font-weight:700;line-height:1.1}
+.rc-role{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-deep);font-weight:600}
+.rc-ring{width:58px;height:58px;margin-left:auto;flex:none}
+.rc-ring circle{fill:none;stroke-width:5}
+.rc-ring-bg{stroke:var(--parchment-2)}
+.rc-ring-fg{stroke:var(--brass);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1)}
+.rc-ring text{font-family:'Fraunces',serif;font-size:14px;font-weight:700;fill:var(--green);text-anchor:middle}
+.rc-track{position:relative;height:26px;margin-top:16px;background:var(--parchment-2);border-radius:99px;border:1px solid var(--line)}
+.rc-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--green-soft),var(--green));border-radius:99px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.rc-track .baton{width:40px;height:10px}
+.rc-stage{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:700;margin-top:10px}
+.rc-steps{list-style:none;margin-top:4px}
+.rc-steps li{padding:7px 0;border-top:1px dashed var(--line)}
+.rc-steps label{display:flex;gap:11px;align-items:flex-start;cursor:pointer;min-height:36px}
+.rc-steps input{position:absolute;opacity:0;pointer-events:none}
+.rc-steps .tick{width:24px;height:24px;flex:none;border:2px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fff;transition:all .25s;margin-top:1px}
+.rc-steps .tick svg{width:14px;height:14px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s ease .05s}
+.rc-steps input:checked~.tick{background:var(--green);border-color:var(--green)}
+.rc-steps input:checked~.tick svg{stroke-dashoffset:0}
+.rc-steps .txt{font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+.rc-steps input:checked~.txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--brass);text-decoration-thickness:2px}
+.rc-link{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--brass-deep);text-decoration:none;padding:6px 0}
+.rc-link:hover{text-decoration:underline}
+.baton.pulse{animation:batonPulse .8s ease-out 2}
+@keyframes batonPulse{0%{box-shadow:0 5px 10px rgba(0,0,0,.4),0 0 0 0 rgba(193,154,61,.55)}100%{box-shadow:0 5px 10px rgba(0,0,0,.4),0 0 0 16px rgba(193,154,61,0)}}
+.foot-verse{font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--ink-soft);margin-top:18px;max-width:640px}
+.foot-ref{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-deep);font-weight:600;margin-top:6px}
+@media(max-width:640px){
+ .skyline{display:none}
+ .board{padding:28px 20px}
+ .lane-dots i{width:20px;height:20px;font-size:10px}
+ .lane-track .baton{width:36px}
+ .lane-head .pc{font-size:19px}
+ .letter{padding:30px 22px}
+ .relay-card{padding:20px 18px}
+ section{padding:72px 0 60px}
+}
 </style>
 </head>
 <body>
@@ -241,6 +330,16 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
         <cite>2 Timothy 2:2 — Paul → Timothy → Faithful People → Others Also</cite>
       </div>
     </div>
+    <div class="hero-side">
+    <div class="relay-card" id="heroPanel">
+      <div class="rc-head"><span class="rc-live"><i></i>Live — the product</span><span class="rc-church">Grace Community Church</span></div>
+      <div class="rc-person"><div class="mono" id="hpMono">MT</div><div><div class="rc-name" id="hpName">Maria Torres</div><div class="rc-role" id="hpRole">Kids Ministry · Sunday mornings</div></div>
+      <svg class="rc-ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="rc-ring-bg" cx="32" cy="32" r="26"></circle><circle class="rc-ring-fg" id="hpRing" cx="32" cy="32" r="26"></circle><text id="hpPct" x="32" y="38">0%</text></svg></div>
+      <div class="rc-track"><div class="rc-fill" id="hpFill"></div><div class="baton" id="hpBaton" style="left:4%"></div></div>
+      <div class="rc-stage" id="hpStage">Exchange I — Watch the Carrier</div>
+      <ul class="rc-steps" id="hpSteps"></ul>
+      <a class="rc-link" href="#pathway">Open the full pathway ↓</a>
+    </div>
     <figure class="hero-art" id="heroArt">
       <div class="frame">
       <!-- Hero artwork: relay exchange at dawn, hand-crafted inline SVG -->
@@ -254,14 +353,14 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
           <path d="M0 292 Q140 268 300 284 T460 276 V340 H0 Z" fill="#24382B"/>
           <g stroke="#C19A3D" stroke-width="2" opacity=".7"><path d="M0 300 H460" stroke-dasharray="26 18"/><path d="M0 322 H460" stroke-dasharray="26 18" opacity=".5"/></g>
           <!-- runner 1 (giving) -->
-          <g fill="#1C1917">
+          <g fill="#1C1917" id="runA">
             <circle cx="128" cy="128" r="17"/>
             <path d="M118 146 q-16 44 -34 66 l14 8 q20 -20 30 -44 l10 30 q4 16 18 26 l10 -10 q-12 -10 -15 -24 l-12 -52 q-4 -14 -21 -12 z"/>
             <path d="M132 150 q26 4 44 16 l6 -11 q-20 -14 -46 -18 z"/>
             <path d="M96 218 q-16 22 -34 30 l4 12 q24 -8 40 -28 z"/>
           </g>
           <!-- runner 2 (receiving) -->
-          <g fill="#2F4536">
+          <g fill="#2F4536" id="runB">
             <circle cx="322" cy="120" r="17"/>
             <path d="M314 138 q-4 42 6 70 l15 -4 q-8 -26 -6 -46 l16 26 q9 14 24 20 l7 -12 q-13 -6 -20 -18 l-24 -44 q-7 -12 -18 -8 z"/>
             <path d="M306 142 q-24 -2 -42 6 l-4 -12 q20 -10 44 -8 z"/>
@@ -269,16 +368,17 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
           </g>
           <!-- the baton -->
           <g transform="rotate(24 218 158)"><rect x="192" y="152" width="54" height="12" rx="6" fill="#C19A3D"/><rect x="200" y="152" width="6" height="12" fill="#2F4536"/><rect x="232" y="152" width="6" height="12" fill="#2F4536"/><rect x="192" y="152" width="54" height="5" rx="2.5" fill="#E7CD85"/></g>
-          <g fill="#C19A3D"><circle cx="218" cy="140" r="2.6"/><circle cx="238" cy="168" r="2.2"/><circle cx="200" cy="170" r="2"/></g>
+          <g fill="#C19A3D" id="sparkG"><circle cx="218" cy="140" r="2.6"/><circle cx="238" cy="168" r="2.2"/><circle cx="200" cy="170" r="2"/></g>
           <g font-family="Fraunces,serif" font-weight="900" fill="#1C1917" opacity=".08"><text x="18" y="70" font-size="64">I</text><text x="392" y="70" font-size="64">IV</text></g>
         </g>
       </svg>
       <figcaption>The Exchange — the baton only moves hand to hand</figcaption>
       </div>
     </figure>
+    </div>
   </div>
 
-  <div class="stats">
+  <div class="stats" data-stagger>
     <div class="stat"><div class="num"><span data-count="77">0</span><i>%</i></div>
       <p>of pastors name <strong>developing leaders and volunteers</strong> as a need they must address — the single most-cited ministry need.</p>
       <div class="src">Lifeway Research — Greatest Needs of Pastors</div></div>
@@ -296,7 +396,7 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
     <h2>The pastor <em>sees</em> them first.</h2>
     <p>No algorithm scours the congregation. The pastor — who knows these people — names two or three in whom they have seen faithfulness. These three are already serving at Grace Community Church. Choose one to open their pathway, or nominate someone of your own.</p>
   </div>
-  <div class="people reveal" id="people"></div>
+  <div class="people reveal" id="people" data-stagger></div>
 
   <form class="addform reveal" id="addForm">
     <h3>Nominate someone of your own</h3>
@@ -336,7 +436,7 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
     <p>Most people never lead for one simple reason: nobody ever asked them — personally, by name, for something they were seen doing well. This letter is the pastor's preparation for that conversation. Edit every word. It is a guide, never a script to read aloud.</p>
   </div>
   <div class="ask-grid reveal">
-    <div class="principles">
+    <div class="principles" data-stagger>
       <div class="principle">
         <svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="15" r="7"/><path d="M8 40c2-9 8-13 16-13s14 4 16 13"/></svg>
         <div><h4>Ask personally</h4><p>Not an announcement from the front, not a sign-up sheet. A face, a name, a conversation. People join people — not rotas.</p></div>
@@ -355,10 +455,13 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
       <div class="to" id="letterTo">A baton letter — for Maria Torres</div>
       <textarea id="askText" aria-label="Editable invitation script"></textarea>
       <div class="foot">
+        <button class="btn brass" id="aiAskBtn" type="button">✦ Draft with AI</button>
         <button class="btn" id="copyBtn" type="button">Copy the letter</button>
         <button class="btn ghost" id="resetBtn" type="button">Restore original</button>
         <span class="note">Nothing is ever sent by TIMOTHY. <span class="nonote">The pastor always speaks personally.</span></span>
       </div>
+      <p class="ai-label" id="askAiLabel" hidden>Drafted with AI — always edited and spoken by the pastor. TIMOTHY sends nothing.</p>
+      <span class="ai-status" id="askAiStatus" aria-live="polite"></span>
     </div>
   </div>
 </div></section>
@@ -383,17 +486,20 @@ footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
     <p class="label">The Rules of the Relay</p>
     <h2>Built to <em>protect</em> people.</h2>
   </div>
-  <div class="guards reveal">
+  <div class="guards reveal" data-stagger>
     <div class="guard"><h4>The pastor nominates</h4><p>AI never scores, ranks, or judges anyone's faith, gifts, or worthiness. The names come from a shepherd who knows the flock — the tool only builds the pathway.</p></div>
     <div class="guard"><h4>A free “no” is honoured</h4><p>Every invitation carries an easy, respected way to decline — spoken out loud in The Ask itself. Pressure produces volunteers; only freedom produces leaders.</p></div>
     <div class="guard"><h4>No auto-messaging, ever</h4><p>TIMOTHY sends nothing to anyone. Every conversation is personal, every message is the pastor's own voice, spoken or sent by the pastor alone.</p></div>
     <div class="guard"><h4>Fictional people only</h4><p>This demonstration uses invented people at an invented church. No real congregant data is collected, stored, or needed for the pathway to work.</p></div>
+    <div class="guard"><h4>Where the AI helps — and where it never goes</h4><p>Where the AI helps: it drafts the invitation and personalises the pathway steps. Where it never goes: choosing people, judging faith, or speaking to anyone. The pastor decides, edits, and speaks — always.</p></div>
   </div>
 </div></section>
 
 <footer><div class="wrap">
   <svg class="skyline" width="420" height="90" viewBox="0 0 420 90" fill="none" stroke="#C19A3D" stroke-width="1.4" opacity=".7"><path d="M4 86 V50 h34 V34 h8 V50 h30 V58 h40 V22 h6 V10 h4 v12 h6 v36 h44 V44 h30 v14 h38 V30 h8 V44 h30 v42" /><path d="M0 86 H420" stroke="#2F4536"/></svg>
   <div class="big">PASS IT <span>ON.</span></div>
+  <p class="foot-verse">“And what you have heard from me… entrust to faithful people, who will be able to teach others also.”</p>
+  <p class="foot-ref">2 Timothy 2:2 — the four hands of the relay</p>
   <p>TIMOTHY — a leadership pathway for Grace Community Church (fictional). Built for the AI for Church Hackathon. Anchor: 2 Timothy 2:2. Research: Lifeway Research, Greatest Needs of Pastors; Barna Group, Resilient Pastor.</p>
   <p>Churches don't die for lack of members. They die for lack of leaders. Raise them — three names at a time.</p>
 </div></footer>
@@ -477,12 +583,16 @@ var people=[
  {id:'david',name:'David Kim',area:'welcome',areaLabel:'Welcome & Tech',avail:'Sundays',tenure:'Welcome team + sound · 1 year',strength:'Guests think he has known them for years. He makes the first five minutes feel like home.'},
  {id:'priya',name:'Priya Nair',area:'groups',areaLabel:'Small Groups',avail:'Weekday evenings',tenure:'Small-group member · 8 months',strength:'When she speaks, the whole group leans in. Her questions open people up without ever pushing.'}
 ];
-var selected='maria', checked={}, askEdits={}, pid=0;
-try{var saved=localStorage.getItem('timothy-v1'); if(saved){var s=JSON.parse(saved); checked=s.checked||{}; askEdits=s.asks||{}; if(s.extra) s.extra.forEach(function(p){people.push(p);});}}catch(e){}
-function save(){try{localStorage.setItem('timothy-v1',JSON.stringify({checked:checked,asks:askEdits,extra:people.slice(3)}));}catch(e){}}
+var selected='maria', checked={}, askEdits={}, aiSteps={}, aiAsk={}, pid=0;
+try{var saved=localStorage.getItem('timothy-v1'); if(saved){var s=JSON.parse(saved); checked=s.checked||{}; askEdits=s.asks||{}; aiSteps=s.aiSteps||{}; aiAsk=s.aiAsk||{}; if(s.extra) s.extra.forEach(function(p){people.push(p);});}}catch(e){}
+function save(){try{localStorage.setItem('timothy-v1',JSON.stringify({checked:checked,asks:askEdits,aiSteps:aiSteps,aiAsk:aiAsk,extra:people.slice(3)}));}catch(e){}}
 function initials(n){return n.split(' ').map(function(w){return w[0];}).slice(0,2).join('').toUpperCase();}
 function person(id){for(var i=0;i<people.length;i++) if(people[i].id===id) return people[i]; return people[0];}
-function stepsOf(p){return T[p.area]||T.general;}
+function stepsOf(p){
+ var base=T[p.area]||T.general;
+ if(aiSteps[p.id]&&aiSteps[p.id].length===12){return aiSteps[p.id].map(function(t,i){return [t, base[i]?base[i][1]:''];});}
+ return base;
+}
 function key(p,i){return p.id+':'+i;}
 function done(p){var c=0,t=stepsOf(p).length; stepsOf(p).forEach(function(_,i){if(checked[key(p,i)])c++;}); return {c:c,t:t,pct:Math.round(c/t*100)};}
 function stageDone(p,s){var idx=[]; STAGE_OF.forEach(function(v,i){if(v===s)idx.push(i);}); return idx.every(function(i){return checked[key(p,i)];});}
@@ -521,7 +631,9 @@ var EX_ICONS=[
  '<svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="20" width="26" height="7" rx="3.5" transform="rotate(-18 17 23)"/><path d="M30 12c6-3 12-1 14 3-4 1-7 3-9 6" /><path d="M33 30c4 4 9 5 12 3"/></svg>'];
 function renderPathway(){
  var p=person(selected), steps=stepsOf(p);
- var html='<div class="path-head"><div class="mono">'+initials(p.name)+'</div><div><h3>'+p.name+'’s Relay</h3><div class="role" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-deep);font-weight:600">'+p.areaLabel+' · 90 days · '+p.avail+'</div></div></div>';
+ var html='<div class="path-head"><div class="mono">'+initials(p.name)+'</div><div><h3>'+p.name+'’s Relay</h3><div class="role" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-deep);font-weight:600">'+p.areaLabel+' · 90 days · '+p.avail+'</div></div>'
+ +'<div style="margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="ai-tag" id="pathAiTag"'+(aiSteps[p.id]?'':' hidden')+'>✦ Personalised with AI</span><button class="btn brass" id="aiPathBtn" type="button" style="padding:11px 20px;font-size:13.5px">✦ Personalise with AI</button></div></div>'
+ +'<span class="ai-status" id="pathAiStatus" aria-live="polite"></span>';
  for(var s=0;s<4;s++){
    var idx=[]; STAGE_OF.forEach(function(v,i){if(v===s)idx.push(i);});
    var dc=idx.filter(function(i){return checked[key(p,i)];}).length;
@@ -542,11 +654,13 @@ function renderPathway(){
      checked[key(p,i)]=cb.checked; if(!cb.checked) delete checked[key(p,i)];
      save();
      var after=currentStage(p);
-     renderPathwaySoft(); renderBoard(); 
+     renderPathwaySoft(); renderBoard(); renderHeroPanel(); 
      if(after>before && !RM){fireBurst(before);}
      if(after===4){showPassed(p);}
    });
  });
+ var apb=document.getElementById('aiPathBtn');
+ if(apb){apb.addEventListener('click',function(){personalisePathway(person(selected),apb);});}
 }
 function renderPathwaySoft(){ /* re-render but keep scroll-friendly: full re-render is fine for this scale */
  renderPathway();
@@ -572,15 +686,83 @@ function renderAsk(){
  var p=person(selected);
  document.getElementById('letterTo').textContent='A baton letter — for '+p.name;
  askText.value = askEdits[p.id]!==undefined ? askEdits[p.id] : askScript(p);
+ var lbl=document.getElementById('askAiLabel'); if(lbl) lbl.hidden=!aiAsk[p.id];
+ var st=document.getElementById('askAiStatus'); if(st) st.textContent='';
 }
 askText.addEventListener('input',function(){askEdits[selected]=askText.value; save();});
-document.getElementById('resetBtn').addEventListener('click',function(){delete askEdits[selected]; save(); renderAsk();});
+document.getElementById('resetBtn').addEventListener('click',function(){delete askEdits[selected]; delete aiAsk[selected]; save(); renderAsk();});
 document.getElementById('copyBtn').addEventListener('click',function(){
  var btn=this; function done(){btn.textContent='Copied ✓ — now say it in person'; setTimeout(function(){btn.textContent='Copy the letter';},2600);}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(askText.value).then(done,done);}else{askText.select(); try{document.execCommand('copy');}catch(e){} done();}
 });
 
+/* ---------- AI drafting & personalisation (bulletproof fallback) ---------- */
+var AI_FALLBACK_NOTE='Written from the built-in guide (AI was unreachable)';
+function aiCall(system,user){
+ return new Promise(function(resolve,reject){
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl){try{ctrl.abort();}catch(e){}}},20000);
+  function fail(err){clearTimeout(timer); reject(err);}
+  try{
+   fetch('https://text.pollinations.ai/',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl?ctrl.signal:undefined,body:JSON.stringify({messages:[{role:'system',content:system},{role:'user',content:user}],model:'openai'})})
+   .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+   .then(function(t){
+     clearTimeout(timer); var out=t;
+     try{var j=JSON.parse(t); if(j&&j.choices&&j.choices[0]&&j.choices[0].message&&typeof j.choices[0].message.content==='string') out=j.choices[0].message.content;}catch(e){}
+     resolve(out);
+   },fail);
+  }catch(e){ fail(e); }
+ });
+}
+function btnBusy(btn,label){ btn.disabled=true; if(!btn.dataset.label) btn.dataset.label=btn.innerHTML; btn.innerHTML='<span class="spin"></span>'+label; }
+function btnDone(btn){ btn.disabled=false; if(btn.dataset.label) btn.innerHTML=btn.dataset.label; }
+function extractSteps(text){
+ if(!text) return null;
+ var m=String(text).match(/\[[\s\S]*\]/); if(!m) return null;
+ try{
+  var arr=JSON.parse(m[0]); if(!Array.isArray(arr)) return null;
+  arr=arr.map(function(x){return String(x).replace(/^\s*\d+[\.\)]\s*/,'').trim();}).filter(function(x){return x.length>3;});
+  return arr.length===12?arr:null;
+ }catch(e){ return null; }
+}
+
+var aiAskBtn=document.getElementById('aiAskBtn');
+if(aiAskBtn){ aiAskBtn.addEventListener('click',function(){
+ var p=person(selected);
+ btnBusy(aiAskBtn,'Drafting… the pastor still edits every word');
+ var st=document.getElementById('askAiStatus'); if(st) st.textContent='';
+ var sys='You help a church pastor write a short, warm, personal invitation letter. Write in the pastor’s first-person voice. Plain letter text only — no markdown, no subject line, no placeholder brackets.';
+ var usr='Write an invitation letter of about 150–180 words from a pastor to '+p.name+', inviting them onto a 90-day leadership pathway in '+p.areaLabel+' at our church. Details — how they already serve: '+p.tenure+'. Their availability: '+p.avail+'. The specific strength the pastor has noticed: "'+p.strength+'" Name that strength warmly and specifically. Explain the pathway briefly: watch, then assist, then lead with support beside them, then lead — with the pastor and a mentor walking every step with them, and the support promised at every step. Include this exact line verbatim: "an easy no is a good no". Also make completely clear that saying no will be fully honoured and changes nothing about how valued they are in the church family. Invite them to take a week to pray about it. Begin with "Dear '+p.name.split(' ')[0]+'," and sign off simply as "Your pastor".';
+ aiCall(sys,usr).then(function(text){
+   text=String(text||'').replace(/```/g,'').trim();
+   if(text.length<80) throw new Error('too short');
+   askEdits[p.id]=text; aiAsk[p.id]=true; save(); renderAsk();
+   btnDone(aiAskBtn);
+ },function(){
+   btnDone(aiAskBtn);
+   var st2=document.getElementById('askAiStatus'); if(st2) st2.textContent=AI_FALLBACK_NOTE;
+ });
+});}
+
+function personalisePathway(p,btn){
+ btnBusy(btn,'Personalising…');
+ var st=document.getElementById('pathAiStatus'); if(st) st.textContent='';
+ var sys='You design concrete steps for a church leadership development pathway. Reply with ONLY a JSON array of exactly 12 short strings — no markdown fences, no explanation.';
+ var usr='Person: '+p.name+'. Ministry area: '+p.areaLabel+'. Availability: '+p.avail+'. Serving history: '+p.tenure+'. Noticed strength: "'+p.strength+'" Create exactly 12 short, concrete, action-focused pathway steps (one sentence each) for a 90-day pathway in four exchanges of three steps, in this order: steps 1–3, Exchange I "Watch the Carrier" (serve alongside and observe the current leader); steps 4–6, Exchange II "Carry It Together" (assist and share real responsibility); steps 7–9, Exchange III "Carry It Watched" (lead while a mentor is present); steps 10–12, Exchange IV "Carry It — and Pass It On" (lead fully, then begin noticing and inviting the next person). Every step must be specific to '+p.areaLabel+' and realistic for someone available '+p.avail+'. Keep the mentor check-in idea in mind but do NOT include check-ins in the 12 steps. Return ONLY the JSON array of 12 strings.';
+ aiCall(sys,usr).then(function(text){
+   var arr=extractSteps(text);
+   if(!arr) throw new Error('parse');
+   aiSteps[p.id]=arr;
+   for(var i=0;i<12;i++){ delete checked[key(p,i)]; }
+   save(); renderPathway(); renderBoard(); renderHeroPanel();
+ },function(){
+   btnDone(btn);
+   var st2=document.getElementById('pathAiStatus'); if(st2) st2.textContent=AI_FALLBACK_NOTE;
+ });
+}
+
 /* ---------- relay board ---------- */
+var boardPct={};
 function renderBoard(){
  var lanes=document.getElementById('lanes');
  lanes.innerHTML=people.map(function(p){
@@ -588,10 +770,38 @@ function renderBoard(){
    var dots=[0,1,2,3].map(function(s){return '<i class="'+(stageDone(p,s)?'hit':'')+'">'+STAGES[s].n+'</i>';}).join('');
    var stageLabel = cs>=4 ? 'Baton passed on — now raising the next carrier' : 'At Exchange '+STAGES[cs].n+' — '+STAGES[cs].name;
    return '<div class="lane"><div class="lane-head"><span class="nm">'+p.name+' · '+p.areaLabel+'</span><span class="pc">'+d.pct+'%</span></div>'
-   +'<div class="lane-track"><div class="lane-fill" style="width:'+d.pct+'%"></div><div class="lane-dots">'+dots+'</div><div class="baton" style="left:'+Math.max(4,Math.min(96,d.pct))+'%"></div></div>'
+   +'<div class="lane-track"><div class="lane-fill" style="width:'+d.pct+'%"></div><div class="lane-dots">'+dots+'</div><div class="baton'+((boardPct[p.id]!==undefined&&boardPct[p.id]!==d.pct&&!RM)?' pulse':'')+'" style="left:'+Math.max(4,Math.min(96,d.pct))+'%"></div></div>'
    +'<div class="lane-stage">'+stageLabel+' · '+d.c+' of '+d.t+' steps walked</div></div>';
  }).join('');
+ people.forEach(function(pp){boardPct[pp.id]=done(pp).pct;});
  if(people.some(function(p){return currentStage(p)>=4;})) document.getElementById('emptyLane').classList.add('show');
+}
+
+/* ---------- hero live relay panel (same state as the pathway) ---------- */
+var heroPrev=null;
+function renderHeroPanel(){
+ var p=person('maria'); if(!document.getElementById('hpSteps')) return;
+ var d=done(p), steps=stepsOf(p), cs=currentStage(p);
+ document.getElementById('hpName').textContent=p.name;
+ document.getElementById('hpRole').textContent=p.areaLabel+' · '+p.avail;
+ document.getElementById('hpMono').textContent=initials(p.name);
+ document.getElementById('hpPct').textContent=d.pct+'%';
+ var C=2*Math.PI*26, ring=document.getElementById('hpRing');
+ ring.style.strokeDasharray=C; ring.style.strokeDashoffset=C*(1-d.pct/100);
+ document.getElementById('hpFill').style.width=d.pct+'%';
+ var b=document.getElementById('hpBaton'); b.style.left=Math.max(4,Math.min(96,d.pct))+'%';
+ if(heroPrev!==null&&heroPrev!==d.pct&&!RM){b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');}
+ heroPrev=d.pct;
+ document.getElementById('hpStage').textContent= cs>=4 ? 'Baton passed on — now raising the next carrier' : 'Exchange '+STAGES[cs].n+' — '+STAGES[cs].name+' · '+d.c+' of '+d.t+' steps walked';
+ var ul=document.getElementById('hpSteps');
+ ul.innerHTML=[0,1,2].map(function(i){return '<li><label><input type="checkbox" data-hstep="'+i+'" '+(checked[key(p,i)]?'checked':'')+'><span class="tick"><svg viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span><span class="txt">'+steps[i][0]+'</span></label></li>';}).join('');
+ ul.querySelectorAll('input[data-hstep]').forEach(function(cb){
+   cb.addEventListener('change',function(){
+     var i=+cb.dataset.hstep;
+     checked[key(p,i)]=cb.checked; if(!cb.checked) delete checked[key(p,i)];
+     save(); renderHeroPanel(); renderPathwaySoft(); renderBoard();
+   });
+ });
 }
 
 /* ---------- select / add ---------- */
@@ -624,6 +834,9 @@ bindTilt(document);
 /* ---------- scroll animations ---------- */
 var io=('IntersectionObserver' in window)&&!RM ? new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}})},{threshold:.12}) : null;
 document.querySelectorAll('.reveal').forEach(function(el){ if(io) io.observe(el); else el.classList.add('in'); });
+var ha=document.getElementById('heroArt'); if(ha){ if(io) io.observe(ha); else ha.classList.add('in'); }
+var sio=('IntersectionObserver' in window)&&!RM ? new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); var t=en.target; setTimeout(function(){t.classList.add('settled');},1000); sio.unobserve(en.target);}})},{threshold:.12}) : null;
+document.querySelectorAll('[data-stagger]').forEach(function(el){ if(sio) sio.observe(el); else el.classList.add('in'); });
 
 /* thread draw on scroll */
 var draw=document.getElementById('threadDraw');
@@ -631,7 +844,13 @@ function sizeThread(){var h=document.body.scrollHeight; draw.style.strokeDasharr
 function onScroll(){
  var max=document.body.scrollHeight-innerHeight; var pr=max>0? (scrollY/max):0;
  draw.style.strokeDashoffset = (document.body.scrollHeight)*(1-pr);
- var art=document.getElementById('sunLayer'); if(art&&!RM){art.setAttribute('transform','translate(0,'+(scrollY*0.04)+')');}
+ if(!RM){
+  var art=document.getElementById('sunLayer'); if(art){art.setAttribute('transform','translate(0,'+(scrollY*0.04)+')');}
+  var ra=document.getElementById('runA'); if(ra){ra.setAttribute('transform','translate(0,'+(scrollY*0.015)+')');}
+  var rb=document.getElementById('runB'); if(rb){rb.setAttribute('transform','translate(0,'+(scrollY*-0.02)+')');}
+  var sg=document.getElementById('sparkG'); if(sg){sg.setAttribute('transform','translate(0,'+(scrollY*0.05)+')');}
+  var wmEl=document.getElementById('wm'); if(wmEl){var wr=wmEl.parentElement.getBoundingClientRect(); wmEl.style.transform='translateY('+Math.round(wr.top*-0.07)+'px)';}
+ }
 }
 addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',function(){sizeThread(); onScroll();});
 
@@ -652,7 +871,7 @@ if(heroArt&&!RM&&!('ontouchstart' in window)){
 }
 
 /* init */
-renderPeople(); renderPathway(); renderAsk(); renderBoard();
+renderPeople(); renderPathway(); renderAsk(); renderBoard(); renderHeroPanel();
 if(people.some(function(p){return currentStage(p)>=4;})){showPassed(person(selected));}
 sizeThread(); onScroll();
 })();

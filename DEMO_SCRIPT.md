@@ -30,12 +30,13 @@ Carry It Together — share the real responsibility.
 Carry It Watched — lead, while the leader is still in the room.
 And Carry It — and Pass It On — lead, and begin noticing the next person.
 Every exchange has concrete weekly steps for her ministry, and a mentor check-in.
+And these steps are not generic — watch: I press "Personalise with AI", and Timothy rewrites them around Maria's ministry and her Sunday mornings.
 As steps are ticked, the baton moves. Nothing here is thrown at anyone — the baton is carried together before it is ever carried alone."
 
 **[2:15–3:00 — LEG THREE: THE ASK. Show the baton letter; edit one line live.]**
 
 "But a pathway is useless if the person is never asked. Most people never lead for one simple reason: nobody ever asked them — personally, by name, for something they were seen doing well.
-So Timothy prepares the pastor for that conversation: a letter, edited by the pastor, spoken by the pastor. It names the specific moment their strength was seen. It promises support. And it says this out loud — an easy no is a good no.
+So Timothy prepares the pastor for that conversation. I press "Draft with AI" — and Timothy drafts the letter from what the pastor noticed about Maria. Then the pastor edits it, and speaks it themselves. It names the specific moment their strength was seen. It promises support. And it says this out loud — an easy no is a good no.
 Timothy sends nothing. Ever. The pastor always speaks personally."
 
 **[3:00–3:30 — LEG FOUR: THE RELAY BOARD. Show lanes and batons.]**

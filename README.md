@@ -35,6 +35,15 @@ One flow, four legs of a relay:
 - **Nothing is ever auto-sent.** Timothy prepares; the pastor speaks, personally.
 - **Fictional people only in the demo.** The demo church (Grace Community Church) and everyone in it are invented, so anyone can explore safely.
 
+## Where the AI helps
+
+Timothy uses AI in two places, both inside the product:
+
+- **Drafting the Ask** — the invitation letter is drafted by AI from the person's details (ministry area, availability, the strength the pastor noticed), always including the freedom to say no. The pastor edits every word and speaks personally; Timothy never sends anything.
+- **Personalising the pathway** — the 12 steps of the 90-day pathway can be personalised by AI to the person's ministry area and availability.
+
+If the AI is unreachable, Timothy quietly falls back to its built-in guide text — the flow never breaks. And the boundary is fixed: AI never chooses the people, never judges anyone's faith, and never speaks to anyone. The pastor does.
+
 ## Running it
 
 Timothy is a single self-contained page — no build step, no accounts, no server.
