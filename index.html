@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIMOTHY — Pass It On | Grace Community Church</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,600&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1C1917; --ink-soft:#3a352f; --parchment:#F7F2E9; --parchment-2:#F1E9D8;
+  --card:#FFFDF7; --brass:#C19A3D; --brass-deep:#9A7A28; --green:#2F4536; --green-soft:#3E5C48;
+  --clay:#B4552D; --line:#DDD2BC; --muted:#7A7263;
+  --shadow:0 10px 30px rgba(28,25,23,.10),0 2px 6px rgba(28,25,23,.06);
+  --shadow-lg:0 24px 60px rgba(28,25,23,.16),0 6px 14px rgba(28,25,23,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--parchment);color:var(--ink);font-family:'Public Sans',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+/* paper grain */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+::selection{background:var(--brass);color:#fff}
+h1,h2,h3,.serif{font-family:'Fraunces',serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative}
+.label{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass-deep);font-weight:600}
+.label::before{content:"";display:inline-block;width:26px;height:2px;background:var(--brass);vertical-align:middle;margin-right:10px}
+section{padding:90px 0 70px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.noanim .reveal{opacity:1;transform:none}
+
+/* ---------- golden thread ---------- */
+.thread{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);z-index:0;pointer-events:none}
+.thread svg{height:100%;width:24px;margin-left:-10px;overflow:visible}
+.thread .track{stroke:var(--line);stroke-width:3}
+.thread .draw{stroke:var(--brass);stroke-width:3;stroke-linecap:round}
+.thread .rod{fill:var(--brass)}
+@media(max-width:760px){.thread{display:none}}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:100;background:rgba(247,242,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-family:'Fraunces',serif;font-weight:900;font-size:22px;letter-spacing:.14em}
+.brand span{color:var(--brass)}
+.brand small{display:block;font-family:'Public Sans';font-size:9px;letter-spacing:.3em;color:var(--muted);font-weight:600}
+nav a{color:var(--ink-soft);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.06em;margin-left:26px}
+nav a:hover{color:var(--brass-deep)}
+@media(max-width:700px){nav a{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:70px 0 40px;position:relative;background:linear-gradient(180deg,#F9F4E7 0%,var(--parchment) 70%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero .kicker{margin-bottom:22px}
+.hero h1{font-size:clamp(40px,6.2vw,74px);font-weight:900;line-height:1.02;letter-spacing:-.01em;text-shadow:0 1px 0 #fff,0 3px 0 rgba(193,154,61,.18),0 10px 24px rgba(28,25,23,.10)}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--green)}
+.hero h1 .gold{color:var(--brass-deep)}
+.hero .sub{font-size:18px;color:var(--ink-soft);max-width:520px;margin:24px 0 30px}
+.hline{display:block;opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hline:nth-child(2){animation-delay:.12s}.hline:nth-child(3){animation-delay:.24s}
+@keyframes rise{to{opacity:1;transform:none}}
+.btn{display:inline-block;background:var(--green);color:#F7F2E9;border:none;cursor:pointer;font-family:'Public Sans';font-weight:600;font-size:15px;letter-spacing:.04em;padding:16px 30px;border-radius:999px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);background:var(--green-soft)}
+.btn.brass{background:var(--brass);color:#1C1917}
+.btn.brass:hover{background:var(--brass-deep);color:#fff}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green);box-shadow:none}
+.hero-art{position:relative}
+.hero-art .frame{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);padding:18px;transform:rotate(1.2deg)}
+.hero-art figcaption{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;text-align:center;margin-top:12px}
+.verse-note{margin-top:26px;border-left:3px solid var(--brass);padding:6px 0 6px 18px;max-width:520px}
+.verse-note p{font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--ink)}
+.verse-note cite{font-style:normal;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--brass-deep);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:64px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{padding:30px 34px 30px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:34px}
+.stat .num{font-family:'Fraunces',serif;font-size:clamp(56px,7vw,88px);font-weight:900;line-height:1;color:var(--green)}
+.stat .num i{font-style:normal;color:var(--brass)}
+.stat p{font-size:14px;color:var(--ink-soft);margin-top:8px;max-width:380px}
+.stat .src{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+.demo-flag{margin-top:20px;font-size:13px;color:var(--clay);font-weight:600;letter-spacing:.03em}
+
+/* ---------- section heads ---------- */
+.sec-head{max-width:640px;margin-bottom:44px;position:relative;z-index:1}
+.sec-head h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;line-height:1.1;margin:14px 0 12px}
+.sec-head h2 em{font-style:italic;color:var(--brass-deep)}
+.sec-head p{color:var(--ink-soft);font-size:16.5px}
+
+/* ---------- person cards ---------- */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;position:relative;z-index:1}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--shadow);cursor:pointer;position:relative;transition:transform .3s,box-shadow .3s,border-color .3s;transform-style:preserve-3d;will-change:transform}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.pcard.selected{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass),var(--shadow-lg)}
+.pcard .top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.mono{width:62px;height:62px;flex:none;border-radius:50%;background:var(--green);color:#F7F2E9;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:22px;border:3px solid var(--brass);box-shadow:inset 0 0 0 3px var(--card)}
+.pcard h3{font-size:24px;font-weight:700;line-height:1.15}
+.pcard .role{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-deep);font-weight:600}
+.rows{font-size:14px;color:var(--ink-soft)}
+.rows div{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}
+.rows b{font-weight:600;color:var(--ink);min-width:92px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{font-size:11.5px;font-weight:600;letter-spacing:.05em;background:var(--parchment-2);border:1px solid var(--line);color:var(--green);padding:5px 11px;border-radius:999px}
+.chip.av{background:#EFE6CE;border-color:var(--brass);color:var(--brass-deep)}
+.strength{font-family:'Fraunces',serif;font-style:italic;font-size:16.5px;line-height:1.45;color:var(--ink);border-left:3px solid var(--brass);padding-left:14px;margin-top:14px}
+.pcard .go{margin-top:18px;font-size:13px;font-weight:600;color:var(--green);letter-spacing:.05em}
+.pcard.selected .go{color:var(--brass-deep)}
+
+/* add form */
+.addform{background:var(--green);color:#EFE9DA;border-radius:16px;padding:32px;margin-top:30px;box-shadow:var(--shadow-lg);position:relative;z-index:1}
+.addform h3{font-size:26px;color:#fff;margin-bottom:6px}
+.addform p{font-size:14.5px;color:#CBD5C6;margin-bottom:20px;max-width:560px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.fgrid label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#D8C98F;display:block;margin-bottom:6px}
+.fgrid input,.fgrid select{width:100%;padding:12px 14px;border-radius:9px;border:1px solid #57705E;background:#24382B;color:#F7F2E9;font-family:'Public Sans';font-size:15px}
+.fgrid input::placeholder{color:#8FA393}
+.addform .btn{margin-top:22px}
+
+/* ---------- pathway ---------- */
+.pathwrap{position:relative;z-index:1;transition:opacity .35s ease}
+.pathwrap.fading{opacity:0}
+.path-head{display:flex;align-items:center;gap:18px;margin-bottom:8px;flex-wrap:wrap}
+.path-head .mono{width:52px;height:52px;font-size:19px}
+.path-head h3{font-size:28px}
+.watermark{position:absolute;font-family:'Fraunces',serif;font-weight:900;font-size:300px;color:rgba(47,69,54,.045);right:-10px;top:-70px;line-height:1;pointer-events:none;user-select:none;z-index:0}
+.exchange{position:relative;margin:34px 0;padding-left:0}
+.ex-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .3s}
+.ex-card.done{border-color:var(--brass)}
+.ex-top{display:flex;gap:22px;padding:26px 28px 8px;align-items:flex-start}
+.ex-num{font-family:'Fraunces',serif;font-weight:900;font-size:64px;line-height:.9;color:var(--parchment-2);-webkit-text-stroke:1.5px var(--brass);flex:none;position:relative}
+.ex-card.done .ex-num{color:var(--brass);-webkit-text-stroke:1.5px var(--brass-deep)}
+.ex-ico{width:44px;height:44px;flex:none;color:var(--green)}
+.ex-top h4{font-family:'Fraunces',serif;font-size:25px;font-weight:700}
+.ex-top .plain{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-deep);font-weight:600}
+.ex-top .weeks{margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.ex-fill{height:6px;background:var(--parchment-2);margin:14px 28px 0;border-radius:99px;overflow:hidden}
+.ex-fill i{display:block;height:100%;width:0;background:var(--brass);border-radius:99px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.steps{list-style:none;padding:10px 28px 24px}
+.steps li{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-top:1px dashed var(--line)}
+.steps li:first-child{border-top:none}
+.steps label{display:flex;gap:14px;align-items:flex-start;cursor:pointer;flex:1}
+.tick{width:26px;height:26px;flex:none;border:2px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fff;transition:all .25s;margin-top:1px}
+.tick svg{width:15px;height:15px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s ease .05s}
+.steps input{position:absolute;opacity:0;pointer-events:none}
+.steps input:checked~.tick{background:var(--green);border-color:var(--green)}
+.steps input:checked~.tick svg{stroke-dashoffset:0}
+.steps .txt{font-size:15.5px;color:var(--ink-soft)}
+.steps input:checked~.txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--brass);text-decoration-thickness:2px}
+.steps .wk{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--brass-deep);text-transform:uppercase;white-space:nowrap;margin-top:4px}
+.mentor{margin:0 28px 26px;background:var(--parchment);border:1px dashed var(--brass);border-radius:12px;padding:14px 18px;font-size:14.5px;color:var(--ink-soft)}
+.mentor b{color:var(--green)}
+.burst{position:absolute;pointer-events:none;width:90px;height:90px;right:26px;top:6px;opacity:0}
+.burst.go{animation:burst 0.9s ease-out forwards}
+.burst i{position:absolute;left:50%;top:50%;width:3px;height:16px;background:var(--brass);border-radius:2px;transform-origin:50% 0}
+@keyframes burst{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+.passed-banner{display:none;background:var(--green);color:#F7F2E9;border-radius:16px;padding:30px 34px;margin-top:30px;box-shadow:var(--shadow-lg)}
+.passed-banner.show{display:block;animation:rise .7s ease both}
+.passed-banner h3{font-size:28px;color:#fff}
+.passed-banner h3 span{color:var(--brass)}
+.passed-banner p{color:#CBD5C6;font-size:15.5px}
+
+/* ---------- the ask ---------- */
+.ask-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;position:relative;z-index:1;align-items:start}
+@media(max-width:900px){.ask-grid{grid-template-columns:1fr}}
+.principles{display:flex;flex-direction:column;gap:18px}
+.principle{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);display:flex;gap:18px;transition:transform .3s}
+.principle:hover{transform:translateY(-4px)}
+.principle .ex-ico{width:38px;height:38px}
+.principle h4{font-family:'Fraunces',serif;font-size:19px;margin-bottom:4px}
+.principle p{font-size:14.5px;color:var(--ink-soft)}
+.letter{background:#FFFDF4;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow-lg);padding:40px 42px;position:relative;transform-style:preserve-3d;will-change:transform;
+  background-image:repeating-linear-gradient(180deg,transparent 0 33px,rgba(193,154,61,.14) 33px 34px)}
+.letter::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:1px;background:rgba(180,85,45,.25)}
+.seal{position:absolute;top:-20px;right:30px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#DDB95E,var(--brass) 60%,var(--brass-deep));box-shadow:0 6px 14px rgba(154,122,40,.45),inset 0 0 0 3px rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Fraunces',serif;font-weight:900;font-size:19px}
+.letter .to{font-family:'Fraunces',serif;font-style:italic;font-size:19px;color:var(--green);margin-bottom:12px}
+.letter textarea{width:100%;min-height:340px;background:transparent;border:none;resize:vertical;font-family:'Fraunces',serif;font-size:17.5px;line-height:34px;color:var(--ink);outline:none}
+.letter .foot{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.letter .note{font-size:12.5px;color:var(--muted)}
+.nonote{color:var(--clay);font-weight:600}
+
+/* ---------- relay board ---------- */
+.board{background:var(--ink);border-radius:20px;padding:40px 42px;color:#EFE9DA;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;z-index:1}
+.board::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(247,242,233,.045) 118px 120px);pointer-events:none}
+.board h3{font-size:30px;color:#fff}
+.board h3 span{color:var(--brass)}
+.board .principle-line{font-size:14.5px;color:#B9B2A2;max-width:620px;margin-top:6px}
+.lane{margin-top:30px;position:relative;z-index:1}
+.lane-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lane-head .nm{font-family:'Fraunces',serif;font-size:20px;color:#fff}
+.lane-head .pc{font-family:'Fraunces',serif;font-size:22px;color:var(--brass);font-weight:700}
+.lane-track{position:relative;height:34px;margin-top:10px;background:#26221E;border-radius:99px;border:1px solid #3A352E;overflow:visible}
+.lane-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--green-soft),var(--green));border-radius:99px;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.lane-dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 12%}
+.lane-dots i{width:24px;height:24px;border-radius:50%;background:#1C1917;border:2px solid #575046;color:#8d8574;font-style:normal;font-family:'Fraunces',serif;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .4s;z-index:2}
+.lane-dots i.hit{background:var(--brass);border-color:#E7CD85;color:#1C1917;box-shadow:0 0 0 4px rgba(193,154,61,.25)}
+.baton{position:absolute;top:50%;width:46px;height:11px;border-radius:99px;background:linear-gradient(180deg,#E7CD85,var(--brass) 55%,var(--brass-deep));box-shadow:0 5px 10px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.6);transform:translate(-50%,-50%);transition:left .7s cubic-bezier(.2,.7,.2,1);z-index:3}
+.baton::before,.baton::after{content:"";position:absolute;top:1px;bottom:1px;width:5px;border-radius:99px;background:var(--green)}
+.baton::before{left:5px}.baton::after{right:5px}
+.lane-stage{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9d968a;font-weight:600;margin-top:8px}
+.empty-lane{margin-top:30px;border:1.5px dashed #575046;border-radius:99px;padding:14px 22px;color:#9d968a;font-family:'Fraunces',serif;font-style:italic;font-size:16px;display:none}
+.empty-lane.show{display:block}
+
+/* ---------- safeguards / footer ---------- */
+.guards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;position:relative;z-index:1}
+.guard{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--brass);border-radius:12px;padding:24px;box-shadow:var(--shadow)}
+.guard h4{font-family:'Fraunces',serif;font-size:18.5px;margin-bottom:6px}
+.guard p{font-size:14.5px;color:var(--ink-soft)}
+footer{padding:70px 0 50px;border-top:1px solid var(--line);margin-top:30px;position:relative;overflow:hidden}
+footer .big{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(44px,8vw,96px);letter-spacing:.06em;color:var(--ink);line-height:1}
+footer .big span{color:var(--brass)}
+footer p{color:var(--muted);font-size:13.5px;margin-top:14px;max-width:640px}
+.skyline{position:absolute;right:0;bottom:0;opacity:.5;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">TIMOTHY<span>.</span><small>PASS IT ON — 2 TIMOTHY 2:2</small></div>
+  <div>
+    <a href="#nominate">Nominate</a><a href="#pathway">The Pathway</a><a href="#ask">The Ask</a><a href="#board">Relay Board</a><a href="#safeguards">Safeguards</a>
+  </div>
+</div></nav>
+
+<div class="thread" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 24 100" id="threadSvg">
+  <line class="track" x1="12" y1="0" x2="12" y2="100"/>
+  <line class="draw" id="threadDraw" x1="12" y1="0" x2="12" y2="100"/>
+  <rect class="rod" x="2" y="46" width="20" height="5" rx="2.5" transform="rotate(90 12 48)"/>
+</svg></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="label kicker">Leg Zero — The Question</p>
+      <h1><span class="hline">If your pastor fell ill</span><span class="hline">for a month, <em>who would</em></span><span class="hline"><span class="gold">lead your church?</span></span></h1>
+      <p class="sub">Most churches cannot answer that question. Not for lack of people — for lack of a pathway. <strong>TIMOTHY</strong> helps a pastor raise leaders from within the congregation: nominate the faithful, walk them a 90-day pathway, and pass the baton on — hand to hand, just as it was always meant to travel.</p>
+      <button class="btn brass" onclick="document.getElementById('nominate').scrollIntoView({behavior:'smooth'})">Start the relay →</button>
+      <div class="verse-note">
+        <p>“And what you have heard from me… entrust to faithful people, who will be able to teach others also.”</p>
+        <cite>2 Timothy 2:2 — Paul → Timothy → Faithful People → Others Also</cite>
+      </div>
+    </div>
+    <figure class="hero-art" id="heroArt">
+      <div class="frame">
+      <!-- Hero artwork: relay exchange at dawn, hand-crafted inline SVG -->
+      <svg viewBox="0 0 460 340" width="100%" role="img" aria-label="Two runners passing a brass baton at dawn">
+        <defs><clipPath id="hc"><rect width="460" height="340" rx="10"/></clipPath></defs>
+        <g clip-path="url(#hc)">
+          <rect width="460" height="340" fill="#F3ECDB"/>
+          <circle id="sunLayer" cx="330" cy="86" r="120" fill="#EBD9A8" opacity=".55"/>
+          <circle cx="330" cy="86" r="62" fill="#E3C878" opacity=".8"/>
+          <path d="M0 268 Q120 236 240 258 T460 246 V340 H0 Z" fill="#2F4536"/>
+          <path d="M0 292 Q140 268 300 284 T460 276 V340 H0 Z" fill="#24382B"/>
+          <g stroke="#C19A3D" stroke-width="2" opacity=".7"><path d="M0 300 H460" stroke-dasharray="26 18"/><path d="M0 322 H460" stroke-dasharray="26 18" opacity=".5"/></g>
+          <!-- runner 1 (giving) -->
+          <g fill="#1C1917">
+            <circle cx="128" cy="128" r="17"/>
+            <path d="M118 146 q-16 44 -34 66 l14 8 q20 -20 30 -44 l10 30 q4 16 18 26 l10 -10 q-12 -10 -15 -24 l-12 -52 q-4 -14 -21 -12 z"/>
+            <path d="M132 150 q26 4 44 16 l6 -11 q-20 -14 -46 -18 z"/>
+            <path d="M96 218 q-16 22 -34 30 l4 12 q24 -8 40 -28 z"/>
+          </g>
+          <!-- runner 2 (receiving) -->
+          <g fill="#2F4536">
+            <circle cx="322" cy="120" r="17"/>
+            <path d="M314 138 q-4 42 6 70 l15 -4 q-8 -26 -6 -46 l16 26 q9 14 24 20 l7 -12 q-13 -6 -20 -18 l-24 -44 q-7 -12 -18 -8 z"/>
+            <path d="M306 142 q-24 -2 -42 6 l-4 -12 q20 -10 44 -8 z"/>
+            <path d="M330 206 q2 26 -6 44 l11 7 q12 -20 10 -46 z"/>
+          </g>
+          <!-- the baton -->
+          <g transform="rotate(24 218 158)"><rect x="192" y="152" width="54" height="12" rx="6" fill="#C19A3D"/><rect x="200" y="152" width="6" height="12" fill="#2F4536"/><rect x="232" y="152" width="6" height="12" fill="#2F4536"/><rect x="192" y="152" width="54" height="5" rx="2.5" fill="#E7CD85"/></g>
+          <g fill="#C19A3D"><circle cx="218" cy="140" r="2.6"/><circle cx="238" cy="168" r="2.2"/><circle cx="200" cy="170" r="2"/></g>
+          <g font-family="Fraunces,serif" font-weight="900" fill="#1C1917" opacity=".08"><text x="18" y="70" font-size="64">I</text><text x="392" y="70" font-size="64">IV</text></g>
+        </g>
+      </svg>
+      <figcaption>The Exchange — the baton only moves hand to hand</figcaption>
+      </div>
+    </figure>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num"><span data-count="77">0</span><i>%</i></div>
+      <p>of pastors name <strong>developing leaders and volunteers</strong> as a need they must address — the single most-cited ministry need.</p>
+      <div class="src">Lifeway Research — Greatest Needs of Pastors</div></div>
+    <div class="stat"><div class="num"><span data-count="79">0</span><i>%</i></div>
+      <p>of pastors say churches are <strong>falling short</strong> in training the next generation of leaders. The pipeline is broken — TIMOTHY rebuilds it, three names at a time.</p>
+      <div class="src">Barna Group — Resilient Pastor Research</div></div>
+  </div>
+  <p class="demo-flag">✦ Demonstration for the AI for Church Hackathon — Grace Community Church and every person in this app are fictional demo data.</p>
+</div></header>
+
+<!-- ================= NOMINATE ================= -->
+<section id="nominate"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="label">Leg One — Nominate</p>
+    <h2>The pastor <em>sees</em> them first.</h2>
+    <p>No algorithm scours the congregation. The pastor — who knows these people — names two or three in whom they have seen faithfulness. These three are already serving at Grace Community Church. Choose one to open their pathway, or nominate someone of your own.</p>
+  </div>
+  <div class="people reveal" id="people"></div>
+
+  <form class="addform reveal" id="addForm">
+    <h3>Nominate someone of your own</h3>
+    <p>Think of a real person in your church. Add them here and TIMOTHY will build their 90-day pathway instantly, from the same relay.</p>
+    <div class="fgrid">
+      <div><label for="fName">Full name</label><input id="fName" required placeholder="e.g. Hannah Brooks"></div>
+      <div><label for="fArea">Ministry area</label>
+        <select id="fArea"><option value="kids">Kids Ministry</option><option value="welcome">Welcome &amp; Tech</option><option value="groups">Small Groups</option><option value="general">General Serving</option></select></div>
+      <div><label for="fAvail">Availability</label>
+        <select id="fAvail"><option>Sunday mornings</option><option>Sundays</option><option>Weekday evenings</option><option>Flexible</option></select></div>
+      <div><label for="fStrength">A strength you have noticed</label><input id="fStrength" required placeholder="e.g. She remembers every child's name"></div>
+    </div>
+    <button class="btn brass" type="submit">Add to the relay →</button>
+  </form>
+</div></section>
+
+<!-- ================= PATHWAY ================= -->
+<section id="pathway"><div class="wrap">
+  <div class="watermark" id="wm">I</div>
+  <div class="sec-head reveal">
+    <p class="label">Leg Two — The Pathway</p>
+    <h2>Ninety days, <em>four exchanges.</em></h2>
+    <p>The verse names four hands — Paul, Timothy, faithful people, others also. So the pathway has four exchanges. Nobody is thrown in; the baton is carried together before it is ever carried alone. Tick steps as they happen — the baton moves.</p>
+  </div>
+  <div class="pathwrap reveal" id="pathWrap"></div>
+  <div class="passed-banner" id="passedBanner">
+    <h3>The baton has been <span>passed on.</span></h3>
+    <p id="passedText"></p>
+  </div>
+</div></section>
+
+<!-- ================= THE ASK ================= -->
+<section id="ask"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="label">Leg Three — The Ask</p>
+    <h2>People rarely refuse <em>a personal ask.</em></h2>
+    <p>Most people never lead for one simple reason: nobody ever asked them — personally, by name, for something they were seen doing well. This letter is the pastor's preparation for that conversation. Edit every word. It is a guide, never a script to read aloud.</p>
+  </div>
+  <div class="ask-grid reveal">
+    <div class="principles">
+      <div class="principle">
+        <svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="15" r="7"/><path d="M8 40c2-9 8-13 16-13s14 4 16 13"/></svg>
+        <div><h4>Ask personally</h4><p>Not an announcement from the front, not a sign-up sheet. A face, a name, a conversation. People join people — not rotas.</p></div>
+      </div>
+      <div class="principle">
+        <svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 24s7-11 20-11 20 11 20 11-7 11-20 11S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></svg>
+        <div><h4>Name what you saw</h4><p>Be specific about the strength you noticed, with a real moment attached. “You would be good at this” is flattery; a named moment is a calling recognised.</p></div>
+      </div>
+      <div class="principle">
+        <svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26c8 2 14-2 18-8l4 4c-4 8-12 14-22 12z"/><path d="M42 22c-8-2-14 2-18 8l-4-4c4-8 12-14 22-12z" transform="translate(-6 2)"/></svg>
+        <div><h4>Make “no” easy — and honoured</h4><p>Say it out loud: an easy no is a good no. A free yes is worth ten pressured ones, and a respected no keeps the door open for a later season.</p></div>
+      </div>
+    </div>
+    <div class="letter tilt" id="letterCard">
+      <div class="seal">T</div>
+      <div class="to" id="letterTo">A baton letter — for Maria Torres</div>
+      <textarea id="askText" aria-label="Editable invitation script"></textarea>
+      <div class="foot">
+        <button class="btn" id="copyBtn" type="button">Copy the letter</button>
+        <button class="btn ghost" id="resetBtn" type="button">Restore original</button>
+        <span class="note">Nothing is ever sent by TIMOTHY. <span class="nonote">The pastor always speaks personally.</span></span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= RELAY BOARD ================= -->
+<section id="board"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="label">Leg Four — The Relay Board</p>
+    <h2 style="color:var(--ink)">How far has <em>each baton</em> travelled?</h2>
+  </div>
+  <div class="board reveal">
+    <h3>The Relay <span>Board</span></h3>
+    <p class="principle-line">This board tracks the <strong>pathway</strong> — the steps walked — never the person. There are no scores, no rankings, and no measure of anyone's faith here. A baton at 20% is not a lesser Christian; it is simply earlier in the relay.</p>
+    <div id="lanes"></div>
+    <div class="empty-lane" id="emptyLane">A new, empty lane is waiting — who will they pass it to?</div>
+  </div>
+</div></section>
+
+<!-- ================= SAFEGUARDS ================= -->
+<section id="safeguards"><div class="wrap">
+  <div class="sec-head reveal">
+    <p class="label">The Rules of the Relay</p>
+    <h2>Built to <em>protect</em> people.</h2>
+  </div>
+  <div class="guards reveal">
+    <div class="guard"><h4>The pastor nominates</h4><p>AI never scores, ranks, or judges anyone's faith, gifts, or worthiness. The names come from a shepherd who knows the flock — the tool only builds the pathway.</p></div>
+    <div class="guard"><h4>A free “no” is honoured</h4><p>Every invitation carries an easy, respected way to decline — spoken out loud in The Ask itself. Pressure produces volunteers; only freedom produces leaders.</p></div>
+    <div class="guard"><h4>No auto-messaging, ever</h4><p>TIMOTHY sends nothing to anyone. Every conversation is personal, every message is the pastor's own voice, spoken or sent by the pastor alone.</p></div>
+    <div class="guard"><h4>Fictional people only</h4><p>This demonstration uses invented people at an invented church. No real congregant data is collected, stored, or needed for the pathway to work.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <svg class="skyline" width="420" height="90" viewBox="0 0 420 90" fill="none" stroke="#C19A3D" stroke-width="1.4" opacity=".7"><path d="M4 86 V50 h34 V34 h8 V50 h30 V58 h40 V22 h6 V10 h4 v12 h6 v36 h44 V44 h30 v14 h38 V30 h8 V44 h30 v42" /><path d="M0 86 H420" stroke="#2F4536"/></svg>
+  <div class="big">PASS IT <span>ON.</span></div>
+  <p>TIMOTHY — a leadership pathway for Grace Community Church (fictional). Built for the AI for Church Hackathon. Anchor: 2 Timothy 2:2. Research: Lifeway Research, Greatest Needs of Pastors; Barna Group, Resilient Pastor.</p>
+  <p>Churches don't die for lack of members. They die for lack of leaders. Raise them — three names at a time.</p>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM) document.documentElement.classList.add('noanim');
+
+/* ---------- pathway templates ---------- */
+var STAGES=[
+ {n:'I',name:'Watch the Carrier',plain:'Serve — learn by watching faithfulness up close',weeks:'Weeks 1–3'},
+ {n:'II',name:'Carry It Together',plain:'Assist — share the load, never alone',weeks:'Weeks 4–6'},
+ {n:'III',name:'Carry It Watched',plain:'Lead with support — lead while a mentor stands near',weeks:'Weeks 7–10'},
+ {n:'IV',name:'Carry It — and Pass It On',plain:'Lead — and begin raising the next carrier',weeks:'Weeks 11–12'}
+];
+var T={
+kids:[
+ ['Join the kids team huddle 20 minutes before the service, three Sundays running','Wk 1'],
+ ['Shadow the kids team lead for 2 Sundays — watch how check-in, welcome and prayer are done','Wk 2'],
+ ['Learn the safeguarding essentials and where every register and first-aid point lives','Wk 3'],
+ ['Run the check-in desk alongside the lead, greeting every family by name','Wk 4'],
+ ['Welcome and settle one new family end-to-end, with the lead nearby','Wk 5'],
+ ['Prepare the room and materials before the session, lead on hand to help','Wk 6'],
+ ['Lead the check-in desk with the lead present, but hands-off','Wk 7'],
+ ['Tell the Bible story to the group while the lead observes and encourages','Wk 9'],
+ ['Handle a difficult moment (a distressed child) with the lead beside you','Wk 10'],
+ ['Plan and lead one full kids session, lead observing','Wk 11'],
+ ['Lead the kids session fully; pastor debriefs with you afterwards','Wk 12'],
+ ['Invite one reliable parent to shadow you next month — the baton moves again','Wk 12']],
+welcome:[
+ ['Stand with the welcome team lead for 2 Sundays — learn every name you can','Wk 1'],
+ ['Shadow the sound desk during one full service, from line-check to close','Wk 2'],
+ ['Learn the building: exits, hearing loop, accessible seating, quiet room','Wk 3'],
+ ['Greet at the main door alongside the lead, owning the first 30 seconds for guests','Wk 4'],
+ ['Run the sound desk for the spoken parts of the service, lead beside you','Wk 5'],
+ ['Walk one first-time guest from door to seat to coffee, start to finish','Wk 6'],
+ ['Lead the welcome team briefing before the service, lead present','Wk 7'],
+ ['Run sound for a full service with the lead on call, not on desk','Wk 9'],
+ ['Train a new greeter on the door routine you were taught','Wk 10'],
+ ['Plan and lead the full welcome-and-tech rota for one Sunday','Wk 11'],
+ ['Lead the Sunday; pastor debriefs with you afterwards','Wk 12'],
+ ['Invite one friendly regular to shadow the door team — pass it on','Wk 12']],
+groups:[
+ ['Attend the group as a member, simply receiving — note what makes it safe','Wk 1'],
+ ['Read the group’s last series of studies and meet the current leader for coffee','Wk 2'],
+ ['Pray for each member by name through one full week','Wk 3'],
+ ['Open the group in prayer and welcome, with the leader hosting the rest','Wk 4'],
+ ['Host the evening at your home (or venue), leader facilitating','Wk 5'],
+ ['Prepare the discussion questions for one session, leader reviewing beforehand','Wk 6'],
+ ['Facilitate one full session with the leader present as a member','Wk 7'],
+ ['Follow up personally with one member who shared something hard','Wk 9'],
+ ['Facilitate the session solo; leader debriefs with you the next day','Wk 10'],
+ ['Plan a four-week mini-series for the group with the pastor','Wk 11'],
+ ['Lead the group fully for a month, with a named mentor on call','Wk 12'],
+ ['Spot one member with a facilitator’s heart and tell the pastor — pass it on','Wk 12']],
+general:[
+ ['Serve in your current role with fresh eyes — note what the leader actually carries','Wk 1'],
+ ['Shadow the ministry lead for two gatherings, start to finish','Wk 2'],
+ ['Learn the essentials: safeguarding, keys, contacts, and where things live','Wk 3'],
+ ['Take one real task off the lead’s plate and own it end-to-end','Wk 4'],
+ ['Help set up and set down, alongside the lead, for two weeks','Wk 5'],
+ ['Prepare everything needed for one gathering, lead reviewing','Wk 6'],
+ ['Lead one gathering with the lead present but hands-off','Wk 7'],
+ ['Handle one problem that arises, lead beside you','Wk 9'],
+ ['Brief a helper on the task you first learned — teach it back','Wk 10'],
+ ['Plan and lead one full gathering, lead observing','Wk 11'],
+ ['Lead fully; pastor debriefs with you afterwards','Wk 12'],
+ ['Invite one person to shadow you next month — the baton moves again','Wk 12']]
+};
+var STAGE_OF=[0,0,0,1,1,1,2,2,2,3,3,3];
+var MENTOR=[
+ 'Mentor check-in: coffee with the team lead — “What did you notice? What surprised you?”',
+ 'Mentor check-in: the lead reviews one moment you handled together and names what you did well.',
+ 'Mentor check-in: an honest debrief — one strength to keep, one thing to grow, prayer together.',
+ 'Mentor check-in: the pastor asks the question of the whole relay — “Who are you watching, to pass this to?”'];
+
+var people=[
+ {id:'maria',name:'Maria Torres',area:'kids',areaLabel:'Kids Ministry',avail:'Sunday mornings',tenure:'Kids check-in volunteer · 2 years',strength:'She knows every child’s name — and every parent trusts her with the hard mornings.'},
+ {id:'david',name:'David Kim',area:'welcome',areaLabel:'Welcome & Tech',avail:'Sundays',tenure:'Welcome team + sound · 1 year',strength:'Guests think he has known them for years. He makes the first five minutes feel like home.'},
+ {id:'priya',name:'Priya Nair',area:'groups',areaLabel:'Small Groups',avail:'Weekday evenings',tenure:'Small-group member · 8 months',strength:'When she speaks, the whole group leans in. Her questions open people up without ever pushing.'}
+];
+var selected='maria', checked={}, askEdits={}, pid=0;
+try{var saved=localStorage.getItem('timothy-v1'); if(saved){var s=JSON.parse(saved); checked=s.checked||{}; askEdits=s.asks||{}; if(s.extra) s.extra.forEach(function(p){people.push(p);});}}catch(e){}
+function save(){try{localStorage.setItem('timothy-v1',JSON.stringify({checked:checked,asks:askEdits,extra:people.slice(3)}));}catch(e){}}
+function initials(n){return n.split(' ').map(function(w){return w[0];}).slice(0,2).join('').toUpperCase();}
+function person(id){for(var i=0;i<people.length;i++) if(people[i].id===id) return people[i]; return people[0];}
+function stepsOf(p){return T[p.area]||T.general;}
+function key(p,i){return p.id+':'+i;}
+function done(p){var c=0,t=stepsOf(p).length; stepsOf(p).forEach(function(_,i){if(checked[key(p,i)])c++;}); return {c:c,t:t,pct:Math.round(c/t*100)};}
+function stageDone(p,s){var idx=[]; STAGE_OF.forEach(function(v,i){if(v===s)idx.push(i);}); return idx.every(function(i){return checked[key(p,i)];});}
+function currentStage(p){for(var s=0;s<4;s++) if(!stageDone(p,s)) return s; return 4;}
+
+var AREA_ICONS={
+kids:'<svg viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="14" r="6"/><circle cx="33" cy="17" r="5"/><path d="M4 40c1-8 6-12 12-12s11 4 12 12M27 31c6-2 13 1 15 9"/></svg>',
+welcome:'<svg viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 24h8l5-12 7 22 5-10h11"/></svg>',
+groups:'<svg viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3"><circle cx="14" cy="24" r="7"/><circle cx="34" cy="24" r="7"/></svg>',
+general:'<svg viewBox="0 0 48 48" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 6v36M10 16l14-6 14 6"/></svg>'};
+
+/* ---------- render people ---------- */
+var peopleEl=document.getElementById('people');
+function renderPeople(){
+ peopleEl.innerHTML=people.map(function(p){
+  return '<article class="pcard tilt'+(p.id===selected?' selected':'')+'" data-id="'+p.id+'" tabindex="0" role="button" aria-pressed="'+(p.id===selected)+'">'
+  +'<div class="top"><div class="mono">'+initials(p.name)+'</div><div><h3>'+p.name+'</h3><div class="role">'+p.areaLabel+'</div></div></div>'
+  +'<div class="chips"><span class="chip">'+AREA_ICONS[p.area]+' '+p.areaLabel+'</span><span class="chip av">'+p.avail+'</span></div>'
+  +'<div class="rows"><div><b>Serving</b><span>'+p.tenure+'</span></div><div><b>Available</b><span>'+p.avail+'</span></div></div>'
+  +'<p class="strength">“'+p.strength+'”</p>'
+  +'<div class="go">'+(p.id===selected?'● Their pathway is open below':'Open their pathway →')+'</div></article>';
+ }).join('');
+ peopleEl.querySelectorAll('.pcard').forEach(function(c){
+   c.addEventListener('click',function(){selectPerson(c.dataset.id);});
+   c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPerson(c.dataset.id);}});
+ });
+ bindTilt(peopleEl);
+}
+
+/* ---------- render pathway ---------- */
+var pathWrap=document.getElementById('pathWrap');
+var EX_ICONS=[
+ '<svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 24s7-11 20-11 20 11 20 11-7 11-20 11S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></svg>',
+ '<svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30c-4-6-4-12 0-16 3-3 8-2 10 1 2-3 7-4 10-1 4 4 4 10 0 16l-10 8z" transform="scale(.92) translate(2 2)"/><path d="M8 34c5 3 11 3 16 0M24 34c5 3 11 3 16 0" opacity=".0"/></svg>',
+ '<svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M30 8l8 8M20 12l16 16-6 6L14 18z"/><path d="M6 42l6-2-4-4z"/><circle cx="36" cy="36" r="5"/></svg>',
+ '<svg class="ex-ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="20" width="26" height="7" rx="3.5" transform="rotate(-18 17 23)"/><path d="M30 12c6-3 12-1 14 3-4 1-7 3-9 6" /><path d="M33 30c4 4 9 5 12 3"/></svg>'];
+function renderPathway(){
+ var p=person(selected), steps=stepsOf(p);
+ var html='<div class="path-head"><div class="mono">'+initials(p.name)+'</div><div><h3>'+p.name+'’s Relay</h3><div class="role" style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-deep);font-weight:600">'+p.areaLabel+' · 90 days · '+p.avail+'</div></div></div>';
+ for(var s=0;s<4;s++){
+   var idx=[]; STAGE_OF.forEach(function(v,i){if(v===s)idx.push(i);});
+   var dc=idx.filter(function(i){return checked[key(p,i)];}).length;
+   html+='<div class="exchange"><div class="ex-card'+(stageDone(p,s)?' done':'')+'" id="ex-'+s+'">'
+     +'<div class="burst" data-burst="'+s+'"></div>'
+     +'<div class="ex-top"><div class="ex-num">'+STAGES[s].n+'</div>'+EX_ICONS[s]+'<div><div class="plain">Exchange '+STAGES[s].n+' · '+STAGES[s].plain.split(' — ')[0]+'</div><h4>'+STAGES[s].name+'</h4><div style="font-size:14px;color:var(--ink-soft)">'+STAGES[s].plain+'</div></div><div class="weeks">'+STAGES[s].weeks+'</div></div>'
+     +'<div class="ex-fill"><i style="width:'+Math.round(dc/idx.length*100)+'%"></i></div>'
+     +'<ul class="steps">'
+     +idx.map(function(i){return '<li><label><input type="checkbox" data-step="'+i+'" '+(checked[key(p,i)]?'checked':'')+'><span class="tick"><svg viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7-8"/></svg></span><span class="txt">'+steps[i][0]+'</span></label><span class="wk">'+steps[i][1]+'</span></li>';}).join('')
+     +'</ul><div class="mentor"><b>Mentor check-in · Exchange '+STAGES[s].n+':</b> '+MENTOR[s]+'</div>'
+     +'</div></div>';
+ }
+ pathWrap.innerHTML=html;
+ document.getElementById('wm').textContent=STAGES[Math.min(currentStage(p),3)].n;
+ pathWrap.querySelectorAll('input[data-step]').forEach(function(cb){
+   cb.addEventListener('change',function(){
+     var i=+cb.dataset.step, before=currentStage(p);
+     checked[key(p,i)]=cb.checked; if(!cb.checked) delete checked[key(p,i)];
+     save();
+     var after=currentStage(p);
+     renderPathwaySoft(); renderBoard(); 
+     if(after>before && !RM){fireBurst(before);}
+     if(after===4){showPassed(p);}
+   });
+ });
+}
+function renderPathwaySoft(){ /* re-render but keep scroll-friendly: full re-render is fine for this scale */
+ renderPathway();
+}
+function fireBurst(stage){
+ var b=pathWrap.querySelector('[data-burst="'+stage+'"]'); if(!b) return;
+ if(!b.children.length){for(var i=0;i<10;i++){var t=document.createElement('i'); t.style.transform='rotate('+(i*36)+'deg) translateY(-34px)'; b.appendChild(t);}}
+ b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+}
+function showPassed(p){
+ var bn=document.getElementById('passedBanner');
+ document.getElementById('passedText').textContent=p.name+' has carried the baton the full relay — and their final step is already an invitation to the next carrier. This is how a church stops depending on one pair of hands.';
+ bn.classList.add('show');
+ document.getElementById('emptyLane').classList.add('show');
+}
+
+/* ---------- the ask ---------- */
+function askScript(p){
+ return 'Dear '+p.name.split(' ')[0]+',\n\nI have been meaning to say this in person, and I will — this letter is simply so you can sit with it first.\n\nI have watched you in '+p.areaLabel.toLowerCase()+' this past season, and I noticed something specific: '+p.strength.charAt(0).toLowerCase()+p.strength.slice(1)+'\n\nI would love to invite you onto a 90-day pathway — not a bigger job, and not a title. You would watch, then assist, then lead with support beside you, and only then lead. I will walk every step of it with you, and your mentor will too. If at any point it is not right, we stop, with thanks.\n\nAnd please hear this clearly: an easy no is a good no. If the season is wrong, or the fit is wrong, say no freely — it will be honoured completely, and it changes nothing about how valued you are in this church family.\n\nTake a week. Pray about it. Then let us talk — no pressure, and no rush.\n\nWith gratitude,\nYour pastor';
+}
+var askText=document.getElementById('askText');
+function renderAsk(){
+ var p=person(selected);
+ document.getElementById('letterTo').textContent='A baton letter — for '+p.name;
+ askText.value = askEdits[p.id]!==undefined ? askEdits[p.id] : askScript(p);
+}
+askText.addEventListener('input',function(){askEdits[selected]=askText.value; save();});
+document.getElementById('resetBtn').addEventListener('click',function(){delete askEdits[selected]; save(); renderAsk();});
+document.getElementById('copyBtn').addEventListener('click',function(){
+ var btn=this; function done(){btn.textContent='Copied ✓ — now say it in person'; setTimeout(function(){btn.textContent='Copy the letter';},2600);}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(askText.value).then(done,done);}else{askText.select(); try{document.execCommand('copy');}catch(e){} done();}
+});
+
+/* ---------- relay board ---------- */
+function renderBoard(){
+ var lanes=document.getElementById('lanes');
+ lanes.innerHTML=people.map(function(p){
+   var d=done(p), cs=currentStage(p);
+   var dots=[0,1,2,3].map(function(s){return '<i class="'+(stageDone(p,s)?'hit':'')+'">'+STAGES[s].n+'</i>';}).join('');
+   var stageLabel = cs>=4 ? 'Baton passed on — now raising the next carrier' : 'At Exchange '+STAGES[cs].n+' — '+STAGES[cs].name;
+   return '<div class="lane"><div class="lane-head"><span class="nm">'+p.name+' · '+p.areaLabel+'</span><span class="pc">'+d.pct+'%</span></div>'
+   +'<div class="lane-track"><div class="lane-fill" style="width:'+d.pct+'%"></div><div class="lane-dots">'+dots+'</div><div class="baton" style="left:'+Math.max(4,Math.min(96,d.pct))+'%"></div></div>'
+   +'<div class="lane-stage">'+stageLabel+' · '+d.c+' of '+d.t+' steps walked</div></div>';
+ }).join('');
+ if(people.some(function(p){return currentStage(p)>=4;})) document.getElementById('emptyLane').classList.add('show');
+}
+
+/* ---------- select / add ---------- */
+function selectPerson(id){
+ selected=id;
+ pathWrap.classList.add('fading');
+ setTimeout(function(){renderPeople(); renderPathway(); renderAsk(); pathWrap.classList.remove('fading');}, RM?0:180);
+ document.getElementById('pathway').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
+}
+document.getElementById('addForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=document.getElementById('fName').value.trim(); if(!name) return;
+ var area=document.getElementById('fArea').value;
+ var labels={kids:'Kids Ministry',welcome:'Welcome & Tech',groups:'Small Groups',general:'General Serving'};
+ var p={id:'u'+(++pid)+Date.now(),name:name,area:area,areaLabel:labels[area],avail:document.getElementById('fAvail').value,tenure:'Newly nominated by their pastor',strength:document.getElementById('fStrength').value.trim()||'A faithful heart the pastor has noticed.'};
+ people.push(p); save(); this.reset(); selectPerson(p.id); renderBoard();
+});
+
+/* ---------- 3D tilt ---------- */
+function bindTilt(scope){
+ if(RM || ('ontouchstart' in window)) return;
+ scope.querySelectorAll('.tilt').forEach(function(el){
+   if(el._tilt) return; el._tilt=true;
+   el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; el.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)';});
+   el.addEventListener('mouseleave',function(){el.style.transform='';});
+ });
+}
+bindTilt(document);
+
+/* ---------- scroll animations ---------- */
+var io=('IntersectionObserver' in window)&&!RM ? new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);}})},{threshold:.12}) : null;
+document.querySelectorAll('.reveal').forEach(function(el){ if(io) io.observe(el); else el.classList.add('in'); });
+
+/* thread draw on scroll */
+var draw=document.getElementById('threadDraw');
+function sizeThread(){var h=document.body.scrollHeight; draw.style.strokeDasharray=h; draw.style.strokeDashoffset=h;}
+function onScroll(){
+ var max=document.body.scrollHeight-innerHeight; var pr=max>0? (scrollY/max):0;
+ draw.style.strokeDashoffset = (document.body.scrollHeight)*(1-pr);
+ var art=document.getElementById('sunLayer'); if(art&&!RM){art.setAttribute('transform','translate(0,'+(scrollY*0.04)+')');}
+}
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',function(){sizeThread(); onScroll();});
+
+/* counters */
+var cio=('IntersectionObserver' in window)? new IntersectionObserver(function(es){es.forEach(function(en){
+ if(!en.isIntersecting) return; cio.unobserve(en.target);
+ var end=+en.target.dataset.count, t0=performance.now();
+ if(RM){en.target.textContent=end; return;}
+ (function step(t){var p=Math.min(1,(t-t0)/1300); en.target.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step);})(t0);
+});},{threshold:.5}):null;
+document.querySelectorAll('[data-count]').forEach(function(el){ if(cio) cio.observe(el); else el.textContent=el.dataset.count; });
+
+/* hero parallax */
+var heroArt=document.getElementById('heroArt');
+if(heroArt&&!RM&&!('ontouchstart' in window)){
+ heroArt.addEventListener('mousemove',function(e){var r=heroArt.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; heroArt.querySelector('.frame').style.transform='rotate(1.2deg) translate('+(x*8)+'px,'+(y*8)+'px)';});
+ heroArt.addEventListener('mouseleave',function(){heroArt.querySelector('.frame').style.transform='rotate(1.2deg)';});
+}
+
+/* init */
+renderPeople(); renderPathway(); renderAsk(); renderBoard();
+if(people.some(function(p){return currentStage(p)>=4;})){showPassed(person(selected));}
+sizeThread(); onScroll();
+})();
+</script>
+</body>
+</html>
